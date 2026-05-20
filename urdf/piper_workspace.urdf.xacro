@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="piper_workspace">
+  <xacro:arg name="camera_config_file" default="$(find agx_arm_wristcam)/config/realsense_d435.yaml"/>
+  <xacro:arg name="extrinsic_file" default="$(find agx_arm_wristcam)/config/extrinsics/realsense_d435__factory.yaml"/>
+
+  <xacro:include filename="$(find agx_arm_description)/agx_arm_urdf/piper/urdf/piper_with_gripper_description.xacro"/>
+  <xacro:include filename="$(find agx_arm_wristcam)/urdf/wrist_camera.xacro"/>
+
+  <xacro:agx_wrist_camera
+    parent_link="gripper_base"
+    camera_config_file="$(arg camera_config_file)"
+    extrinsic_file="$(arg extrinsic_file)"/>
+</robot>

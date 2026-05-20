@@ -1,0 +1,1 @@
+"""Workspace description package for Piper Studio."""
